@@ -1,0 +1,13 @@
+msgid ""
+msgstr ""
+"Language: ur_PK\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open file"
+msgstr "فائل کھولیں"
+
+msgid "Open the file"
+msgstr "یہ فائل کھولیں"
+
+msgid "Open %1"
+msgstr "%1 کھولیں"

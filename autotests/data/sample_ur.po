@@ -1,0 +1,50 @@
+# Urdu translation for the PO Review Studio tests.
+msgid ""
+msgstr ""
+"Project-Id-Version: sample\n"
+"Language: ur\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Window title
+#: main.cpp:10
+#, kde-format
+msgctxt "@title:window"
+msgid "Open %1"
+msgstr "%1 کھولیں"
+
+#: main.cpp:20
+#, kde-format
+msgid "Copied %1 to %2"
+msgstr "%1 کاپی ہو گیا"
+
+#: main.cpp:30
+#, kde-format
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] "ایک فائل"
+msgstr[1] "%1 فائلیں"
+
+#: main.cpp:40
+msgid "Settings"
+msgstr "‏ترتیبات"
+
+#: main.cpp:50
+msgid "Book"
+msgstr "كتاب"
+
+#: main.cpp:60
+msgid "Done\n"
+msgstr "مکمل"
+
+#, fuzzy
+msgid "Close"
+msgstr "بند کریں"
+
+msgid "Untranslated"
+msgstr ""
+
+#~ msgid "Old string"
+#~ msgstr "پرانا"

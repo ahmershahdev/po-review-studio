@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    container: fedora:latest
+    steps:
+      - name: Install dependencies
+        run: >
+          dnf install -y --setopt=install_weak_deps=False
+          cmake ninja-build gcc-c++ git extra-cmake-modules qt6-qtbase-devel
+          kf6-ki18n-devel kf6-kconfig-devel kf6-kcoreaddons-devel kf6-kwidgetsaddons-devel kf6-kxmlgui-devel
+          gcovr dejavu-sans-fonts shadow-utils util-linux
+
+      - uses: actions/checkout@v5
+
+      - name: Configure
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS=--coverage
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test
+        run: |
+          useradd -m tester
+          chown -R tester .
+          runuser -u tester -- env QT_QPA_PLATFORM=offscreen QTEST_FUNCTION_TIMEOUT=60000 ctest --test-dir build --output-on-failure
+
+      - name: Coverage
+        run: gcovr -r . --filter src/ --exclude src/app/main.cpp --merge-lines --fail-under-line 100 build
