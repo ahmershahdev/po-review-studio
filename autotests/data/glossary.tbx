@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE martif PUBLIC "ISO 12200:1999A//DTD MARTIF core (DXFcdV04)//EN" "TBXcdv04.dtd">
+<martif type="TBX" xml:lang="en_US">
+  <martifHeader>
+    <fileDesc>
+      <sourceDesc>
+        <p>Test glossary</p>
+      </sourceDesc>
+    </fileDesc>
+  </martifHeader>
+  <text>
+    <body>
+      <termEntry id="file">
+        <langSet xml:lang="en_US">
+          <ntig>
+            <termGrp>
+              <term>file</term>
+            </termGrp>
+          </ntig>
+        </langSet>
+        <langSet xml:lang="ur">
+          <ntig>
+            <termGrp>
+              <term>فائل</term>
+            </termGrp>
+          </ntig>
+        </langSet>
+      </termEntry>
+      <termEntry id="settings">
+        <langSet xml:lang="en_US">
+          <tig>
+            <term>Settings</term>
+          </tig>
+        </langSet>
+        <langSet xml:lang="ur_PK">
+          <tig>
+            <term>ترتیبات</term>
+          </tig>
+          <tig>
+            <term>سیٹنگز</term>
+          </tig>
+        </langSet>
+      </termEntry>
+      <termEntry id="close">
+        <langSet xml:lang="en">
+          <tig>
+            <term>Close</term>
+          </tig>
+        </langSet>
+        <langSet xml:lang="de">
+          <tig>
+            <term>Schließen</term>
+          </tig>
+        </langSet>
+      </termEntry>
+      <termEntry id="source-only">
+        <langSet xml:lang="en">
+          <tig>
+            <term>Open</term>
+          </tig>
+        </langSet>
+      </termEntry>
+    </body>
+  </text>
+</martif>

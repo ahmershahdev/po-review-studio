@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"Language: ur\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open file"
+msgstr "فائل کھولیں"
+
+msgid "Save file"
+msgstr "فائل محفوظ کریں"
+
+msgid "Copied %1 to %2"
+msgstr "%1 کو %2 میں کاپی کیا گیا"
+
+#, fuzzy
+msgid "Delete file"
+msgstr "فائل حذف کریں"
+
+msgid "Untranslated"
+msgstr ""
