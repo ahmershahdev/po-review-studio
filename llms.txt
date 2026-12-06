@@ -1,0 +1,28 @@
+# PO Review Studio
+
+> A desktop tool for reviewing gettext .po translation files, written in C++17 with Qt 6 and KDE Frameworks 6. Six checks find mistakes reviewers miss by eye (missing placeholders, wrong or empty plural forms, invisible direction marks, Arabic letters in Urdu or Persian text, edge whitespace, unused glossary terms). Two batch fixes, byte-for-byte saving of untouched entries, a TBX glossary, a translation memory, and a command-line tool (po-review-check) for CI. GPL-2.0-or-later. Version 0.1.0; the repository is archived (read-only).
+
+Author: Syed Ahmer Shah (https://ahmershah.dev). Built in December 2026 as a Season of KDE portfolio project.
+
+## Docs
+
+- [README](https://github.com/ahmershahdev/po-review-studio/blob/main/README.md): features, download, usage, command line, architecture diagrams, building, testing
+- [llms-full.txt](https://github.com/ahmershahdev/po-review-studio/blob/main/llms-full.txt): the full project description in one file
+- [Wiki: User Guide](https://github.com/ahmershahdev/po-review-studio/wiki/User-Guide): the window, editing, plural forms, batch fixes, shortcuts
+- [Wiki: Checks](https://github.com/ahmershahdev/po-review-studio/wiki/Checks): what each check finds and the rules it uses
+- [Wiki: Glossary and Translation Memory](https://github.com/ahmershahdev/po-review-studio/wiki/Glossary-and-Translation-Memory)
+- [Wiki: Command Line](https://github.com/ahmershahdev/po-review-studio/wiki/Command-Line): options, output formats, exit codes, CI examples
+- [Wiki: Installation](https://github.com/ahmershahdev/po-review-studio/wiki/Installation) and [Development](https://github.com/ahmershahdev/po-review-studio/wiki/Development)
+
+## Project
+
+- [Project page with walkthrough video](https://ahmershah.dev/projects/po-review-studio)
+- [Case study: Reviewing translations before they ship](https://ahmershah.dev/blogs/po-review-studio-case-study-reviewing-translations-before-they-ship)
+- [Article: The letter that looks right](https://ahmershah.dev/blogs/the-letter-that-looks-right)
+- [Release v0.1.0 (portable Windows build)](https://github.com/ahmershahdev/po-review-studio/releases/tag/v0.1.0)
+
+## Policies
+
+- [CONTRIBUTING.md](https://github.com/ahmershahdev/po-review-studio/blob/main/CONTRIBUTING.md)
+- [SECURITY.md](https://github.com/ahmershahdev/po-review-studio/blob/main/SECURITY.md)
+- [CODE_OF_CONDUCT.md](https://github.com/ahmershahdev/po-review-studio/blob/main/CODE_OF_CONDUCT.md)
