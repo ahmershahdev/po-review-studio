@@ -1,0 +1,83 @@
+# PO Review Studio: full description
+
+> A desktop tool for reviewing gettext .po translation files, written in C++17 with Qt 6 and KDE Frameworks 6, plus a command-line tool for CI. GPL-2.0-or-later. Version 0.1.0, released 6 December 2026. The repository is archived (read-only).
+
+- Source: https://github.com/ahmershahdev/po-review-studio
+- Project page and 1:20 walkthrough video: https://ahmershah.dev/projects/po-review-studio
+- Case study: https://ahmershah.dev/blogs/po-review-studio-case-study-reviewing-translations-before-they-ship
+- Article: https://ahmershah.dev/blogs/the-letter-that-looks-right
+- Author: Syed Ahmer Shah, https://ahmershah.dev, support@ahmershah.dev
+- Built solo as a Season of KDE portfolio project. Mirrors: GitLab, Bitbucket and Codeberg (ahmershahdev/po-review-studio).
+
+## What it does
+
+PO Review Studio opens a gettext `.po` file and lists every entry with its context, source, translation, state (translated, fuzzy, untranslated) and issue count. Selecting an entry shows the source and an editable translation side by side; plural entries get one tab per plural form. Three side tabs show the issues found in the entry, the glossary terms it uses, and translation memory suggestions. Checks re-run 300 ms after typing stops.
+
+When the file is saved, only the entries that were edited are rewritten. Every other line (comments, wrapping, obsolete entries, CRLF line endings, a UTF-8 BOM) is copied through unchanged, and the file is written atomically with QSaveFile. 1,307 real catalogues from python-holidays and KDE's developer documentation round-trip byte for byte.
+
+## Checks
+
+| Id | Finds | Batch fix |
+| --- | --- | --- |
+| placeholders | Placeholders missing from the translation or not in the source (error) | No |
+| plural-forms | Wrong number of plural forms (error), empty forms, missing Plural-Forms header | No |
+| bidi-marks | Invisible direction marks the source does not have; unclosed embeddings or isolates (error) | Yes |
+| script-mix | Arabic letters in Urdu or Persian text; Urdu letters in Arabic text | Yes |
+| edge-whitespace | A leading or trailing space or newline in only one of source and translation | No |
+| glossary | A glossary term in the source whose approved translation is not used | No |
+
+Placeholder style comes from the entry's flags: `qt-format`, `kde-format` or none use `%1`/`%L1`; `c-format` uses printf (`%s`, `%d`, `%.2f`, `%1$s`); `python-format` adds `%(name)s`; `python-brace-format` uses `{name}`. Order does not matter. In plural entries one form may leave out a placeholder if another form uses it.
+
+Letter rules depend on the file's Language header. Urdu (ur): ي and ى become ی, ك becomes ک, ه becomes ہ or ھ, ة becomes ۃ, Arabic-Indic digits become Extended Arabic-Indic digits. Persian (fa): ي and ى become ی, ك becomes ک, digits as for Urdu. Arabic (ar): the reverse, plus Urdu-only letters such as ے, ٹ, ڈ, ڑ and ں are flagged. The batch fix only changes letters with a single correct replacement; ه in Urdu is left for a person. Messages name the character and its code point, for example "ي (U+064A) is not used in Urdu; use ی (U+06CC)."
+
+Direction marks covered: U+200E, U+200F, U+061C, U+202A to U+202E, U+2066 to U+2069.
+
+## Glossary and translation memory
+
+The glossary reads TBX, the format Lokalize uses. Matching ignores case and `&` accelerators, accepts simple plurals ("files" finds "file") and rejects partial words ("Profile" does not match "file"). Double-click a term to insert its translation.
+
+The translation memory loads every `.po` file under a folder whose language matches the open file, skipping fuzzy and untranslated entries and the open file itself. Lookups return exact matches first (100%), then similar strings scored by word-level edit distance (at least 60%). Double-click a suggestion to replace the translation; Ctrl+Z undoes it. On the python-holidays Urdu catalogues (35 files, 444 entries) 250 entries got a match from another file. The glossary path and memory folder are remembered in KConfig.
+
+## Command line
+
+```
+po-review-check [options] paths...
+  --glossary <file>     TBX glossary to check terms against
+  --format <format>     text (default), json, github, gitlab
+  --fail-on <severity>  warning, error (default) or never
+  --checks <ids>        comma-separated check ids to run (default: all)
+  --fix <ids>           apply these checks' fixes and save before checking
+  --list-checks         list the checks and exit
+```
+
+Folders are searched for `.po` files. Exit code 0: nothing at or above --fail-on; 1: something was found; 2: usage error or unreadable file. `github` prints workflow annotations (`::error file=...,line=...::`); `gitlab` prints a Code Quality report. Run over all 944 python-holidays catalogues it found 0 issues; over KDE's developer documentation (78 files) it found 50 warnings: 47 whitespace differences and 3 right-to-left marks in Hebrew.
+
+## Architecture
+
+- `src/core` (library poreviewcore, no GUI): PoFile and PoEntry (parse, edit, save), the six checks behind an abstract `Check` class (`id`, `name`, `checkEntry`, `fixName`, `fix`), `runChecks` and `applyFix`, Glossary, TranslationMemory.
+- `src/app` (library poreviewapp and executable poreviewstudio): MainWindow (KXmlGuiWindow; menus and toolbar in poreviewstudioui.rc, compiled into the library), EntryModel (QAbstractTableModel).
+- `src/cli` (library poreviewcli and executable po-review-check): `runCli(arguments, out, err)`.
+- There is no database. Settings live in a KConfig file.
+
+Keyboard: Ctrl+O open, Ctrl+S save, Ctrl+U toggle fuzzy, Ctrl+Q quit. Tools menu: Load Glossary, Set Translation Memory Folder, Replace Arabic and Urdu Letters, Remove Stray Direction Marks. View menu: Show Only Entries with Issues.
+
+## Quality
+
+- 142 QtTest cases plus 3 command-line runs under CTest. 100% line coverage and 93% branch coverage (gcovr); CI fails below 100% line coverage. Only the GUI's main() is excluded.
+- GUI tests drive the real window: clicking rows, tabs and toolbar buttons, typing Urdu text, pressing Ctrl+O/S/U/Z, answering file and save dialogs. QAbstractItemModelTester checks the model.
+- CI: GitHub Actions in a Fedora container, tests run as a non-root user with QT_QPA_PLATFORM=offscreen.
+- A GUI test found a real bug before release: the .rc resource was compiled into the executable, so the window had no menus in any other host.
+- 2,861 lines of C++ in the app, 1,751 in the tests.
+
+## Building
+
+Requires CMake 3.22+, a C++17 compiler, Qt 6.5+ and KDE Frameworks 6 (CoreAddons, I18n, Config, WidgetsAddons, XmlGui) with extra-cmake-modules.
+
+```
+cmake -B build -G Ninja
+cmake --build build
+QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
+./build/bin/poreviewstudio file.po
+```
+
+On Windows it builds in MSYS2 UCRT64. The v0.1.0 release has a portable Windows zip (42.9 MB) with poreviewstudio.exe and po-review-check.exe that runs without Qt or MSYS2 installed.
