@@ -1,8 +1,14 @@
+<p align="center"><img src="data/icons/poreviewstudio.svg" width="128" alt="PO Review Studio logo"></p>
+
 # PO Review Studio
 
 A desktop tool for reviewing gettext `.po` translation files, built with Qt 6 and KDE Frameworks. It runs checks
 reviewers otherwise do by eye: missing or changed placeholders, wrong plural forms, stray RTL marks, glossary
 terms, and Arabic letters typed in Urdu text (and the other way round).
+
+![Main window: the entry list, the source and translation editors, and the issues found in the selected entry](docs/screenshots/main-window.png)
+
+![Translation memory suggestions for the selected entry](docs/screenshots/translation-memory.png)
 
 ## Features
 
@@ -42,6 +48,11 @@ po-review-check --list-checks
 Output formats are `text`, `json`, `github` (workflow annotations) and `gitlab` (Code Quality report). The exit
 code is 0 when nothing at or above `--fail-on` (default `error`) was found, 1 when something was, and 2 for usage
 errors or files that can't be read.
+
+## Download
+
+A portable Windows build is attached to each [release](https://github.com/ahmershahdev/po-review-studio/releases):
+unzip it and run `poreviewstudio.exe` or `po-review-check.exe`. On Linux, build from source.
 
 ## Building
 
