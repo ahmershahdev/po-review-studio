@@ -28,7 +28,7 @@ jobs:
         run: |
           useradd -m tester
           chown -R tester .
-          runuser -u tester -- env QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
+          runuser -u tester -- env QT_QPA_PLATFORM=offscreen QTEST_FUNCTION_TIMEOUT=60000 ctest --test-dir build --output-on-failure
 
       - name: Coverage
         run: gcovr -r . --filter src/ --exclude src/app/main.cpp --merge-lines --fail-under-line 100 build

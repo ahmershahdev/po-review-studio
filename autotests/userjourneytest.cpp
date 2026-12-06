@@ -12,8 +12,10 @@
 #include <QApplication>
 #include <QFile>
 #include <QFileDialog>
+#include <QElapsedTimer>
 #include <QFileInfo>
 #include <QLabel>
+#include <QLineEdit>
 #include <QPlainTextEdit>
 #include <QStandardPaths>
 #include <QStatusBar>
@@ -26,6 +28,7 @@
 #include <QTreeWidget>
 
 #include <functional>
+#include <memory>
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -74,24 +77,39 @@ private:
         return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
     }
 
+    static QString dialogText(QWidget *dialog)
+    {
+        QStringList texts;
+        for (const QLabel *label : dialog->findChildren<QLabel *>()) {
+            texts.append(label->text());
+        }
+        return texts.join(u'\n');
+    }
+
     void onNextDialog(bool fileDialog, const std::function<void(QWidget *)> &action)
     {
         ++m_pendingDialogs;
         auto *timer = new QTimer(this);
         timer->setInterval(10);
-        connect(timer, &QTimer::timeout, this, [this, timer, fileDialog, action] {
+        auto clock = std::make_shared<QElapsedTimer>();
+        clock->start();
+        connect(timer, &QTimer::timeout, this, [this, timer, clock, fileDialog, action] {
             QWidget *dialog = QApplication::activeModalWidget();
             if (!dialog || !dialog->isVisible() || bool(qobject_cast<QFileDialog *>(dialog)) != fileDialog) {
+                if (clock->elapsed() > 5000) {
+                    timer->stop();
+                    timer->deleteLater();
+                    if (auto *other = qobject_cast<QDialog *>(dialog)) {
+                        qWarning() << "Unexpected dialog" << other->metaObject()->className() << dialogText(other);
+                        other->reject();
+                    }
+                }
                 return;
             }
             timer->stop();
             timer->deleteLater();
             --m_pendingDialogs;
-            QStringList texts;
-            for (const QLabel *label : dialog->findChildren<QLabel *>()) {
-                texts.append(label->text());
-            }
-            m_dialogText = texts.join(u'\n');
+            m_dialogText = dialogText(dialog);
             action(dialog);
         });
         timer->start();
@@ -119,7 +137,7 @@ private:
                 QTest::keyClick(dialog, Qt::Key_Escape);
                 return;
             }
-            files->selectFile(path);
+            files->findChild<QLineEdit *>(u"fileNameEdit"_s)->setText(path);
             static_cast<QDialog *>(files)->accept();
         });
     }
