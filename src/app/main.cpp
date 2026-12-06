@@ -5,6 +5,7 @@
 
 #include <QApplication>
 #include <QCommandLineParser>
+#include <QIcon>
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -12,6 +13,11 @@ int main(int argc, char **argv)
 {
     QApplication app(argc, argv);
     KLocalizedString::setApplicationDomain("poreviewstudio");
+    QIcon icon;
+    for (const int size : {16, 32, 48, 64, 128, 256}) {
+        icon.addFile(u":/icons/%1-apps-poreviewstudio.png"_s.arg(size));
+    }
+    QApplication::setWindowIcon(icon);
 
     KAboutData about(u"poreviewstudio"_s,
                      i18n("PO Review Studio"),

@@ -26,8 +26,24 @@ qt_add_resources(poreviewapp poreviewstudioui
     FILES app/poreviewstudioui.rc
 )
 
+set(ICON_DIR ${CMAKE_SOURCE_DIR}/data/icons)
+set(APP_ICONS
+    ${ICON_DIR}/16-apps-poreviewstudio.png
+    ${ICON_DIR}/32-apps-poreviewstudio.png
+    ${ICON_DIR}/48-apps-poreviewstudio.png
+    ${ICON_DIR}/64-apps-poreviewstudio.png
+    ${ICON_DIR}/128-apps-poreviewstudio.png
+    ${ICON_DIR}/256-apps-poreviewstudio.png
+)
 add_executable(poreviewstudio
     app/main.cpp
+)
+ecm_add_app_icon(APP_ICON_SOURCES ICONS ${APP_ICONS})
+target_sources(poreviewstudio PRIVATE ${APP_ICON_SOURCES})
+qt_add_resources(poreviewstudio appicon
+    PREFIX /icons
+    BASE ${ICON_DIR}
+    FILES ${APP_ICONS}
 )
 target_link_libraries(poreviewstudio PRIVATE poreviewapp KF6::CoreAddons)
 if(WIN32)
